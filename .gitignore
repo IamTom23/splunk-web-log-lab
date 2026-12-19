@@ -1,0 +1,10 @@
+.env
+.env.*
+*.pem
+*.key
+*.tgz
+*.log
+!case-07/sts07_access.log
+splunk/
+.DS_Store
+Thumbs.db

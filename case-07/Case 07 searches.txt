@@ -1,0 +1,31 @@
+Case 07    /    One search at a time
+
+1. Open the web extract. Expect four requests.
+
+| inputlookup sts07_web.csv
+
+2. Compare requests in the same second. Which value differs on the network side? Keep the row for R-704.
+
+| inputlookup sts07_web.csv
+| search utc="2026-08-07T10:16:31Z"
+| table record utc source_ip source_port protocol service_ip service_port resource account status
+
+3. Find both translations for the flagged connection details. Compare the original event time with each start and end. Which inside IP was in use?
+
+| inputlookup sts07_router.csv
+| search outside_ip="192.0.2.61" outside_port=55814 protocol="TCP" service_ip="198.51.100.88" service_port=443
+| table mapping from_utc until_utc inside_ip inside_port
+
+4. Identify the device. Use the original time again. Do not assume the newest assignment was active when the file was requested.
+
+| inputlookup sts07_devices.csv
+| search inside_ip="10.20.4.39"
+| table assignment from_utc until_utc device
+
+5. Try removing the source port from the comparison. Which rows still cover 10:16:31 UTC? Which devices could they represent?
+
+| inputlookup sts07_router.csv
+| search outside_ip="192.0.2.61" protocol="TCP" service_ip="198.51.100.88" service_port=443
+| table mapping from_utc until_utc inside_ip
+
+| inputlookup sts07_devices.csv

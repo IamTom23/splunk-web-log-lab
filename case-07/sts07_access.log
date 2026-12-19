@@ -1,0 +1,6 @@
+192.0.2.61 - u244 [07/Aug/2026:08:56:11 +0000] "GET /staff-portal HTTP/1.1" 200 7825 "-" "Mozilla/5.0 (X11; Linux x86_64) Firefox/140.0"
+203.0.113.47 - - [07/Aug/2026:10:14:02 +0000] "GET /payroll-forecast.pdf HTTP/1.1" 403 249 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/140.0"
+203.0.113.47 - - [07/Aug/2026:10:14:03 +0000] "GET /favicon.ico HTTP/1.1" 404 180 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/140.0"
+192.0.2.61 - u342 [07/Aug/2026:10:16:31 +0000] "GET /payroll-forecast.pdf HTTP/1.1" 200 48216 "-" "Mozilla/5.0 (X11; Linux x86_64) Firefox/140.0"
+192.0.2.61 - u107 [07/Aug/2026:10:16:31 +0000] "GET /team-calendar HTTP/1.1" 200 2413 "-" "Mozilla/5.0 (X11; Linux x86_64) Firefox/140.0"
+192.0.2.61 - u107 [07/Aug/2026:16:04:11 +0000] "GET /help HTTP/1.1" 200 3198 "-" "Mozilla/5.0 (X11; Linux x86_64) Firefox/140.0"

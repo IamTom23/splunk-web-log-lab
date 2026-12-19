@@ -1,0 +1,23 @@
+SkillsToSecure  |  Web server logs  |  Case 07
+All data is fictional. All timestamps in these files are UTC.
+
+Part 1   Read an access log
+Extract the zip. Open sts07_access.log in a text editor. This is a synthetic Apache Combined-format example. It represents the four requests in the web extract plus two unrelated requests. The response sizes and browser strings are simulated.
+
+In Splunk Web choose Settings > Add Data > Upload. Select sts07_access.log only. Pick access_combined, check six separate lines, choose the main index, then Review > Submit. Upload once. Search in Search & Reporting with All time selected.
+
+index=main source="*sts07_access.log"
+| stats count by status
+
+Expect four 200s, one 403 and one 404. If the status field is missing, check that the source type is access_combined. Splunk may display local times. The original raw log includes +0000.
+
+index=main source="*sts07_access.log" "payroll-forecast.pdf"
+
+Read the two raw events. Compare the status and response size. The successful request at 10:16:31 UTC is the one to investigate. A successful HTTP response alone cannot establish who read the file.
+
+Part 2   Find the connection
+Two requests have the same public IP and second. The standard combined log above lacks source ports. The application team supplies a separate enriched web export with the port, service and request ID. The two extra 403 and 404 examples are outside that export.
+
+In Settings > Lookups > Lookup table files > Add new, upload each CSV separately to the search app. Use each exact filename as its destination name. These are static lookup files. No forwarder or automatic lookup definition is needed.
+
+Open Case 07 searches.txt. Run one block at a time, including the first pipe. Use the UTC columns, not the current time. Treat each start as inclusive and each end as exclusive. Identify the mapping and the device assignment that were active at the request time. Assume one translating router, no proxy, synchronised clocks and an inventory linked to device assignments.

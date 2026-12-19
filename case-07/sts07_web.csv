@@ -1,0 +1,5 @@
+record,utc,source_ip,source_port,protocol,service_ip,service_port,account,resource,method,status
+R-701,2026-08-07T10:16:31Z,192.0.2.61,55841,TCP,198.51.100.88,443,u107,team-calendar,GET,200
+R-702,2026-08-07T08:56:11Z,192.0.2.61,61734,TCP,203.0.113.62,443,u244,staff-portal,GET,200
+R-704,2026-08-07T10:16:31Z,192.0.2.61,55814,TCP,198.51.100.88,443,u342,payroll-forecast.pdf,GET,200
+R-706,2026-08-07T16:04:11Z,192.0.2.61,57218,TCP,198.51.100.88,443,u107,help,GET,200
